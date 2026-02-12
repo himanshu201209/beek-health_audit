@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Beek Health — Conversion & Performance Audit</title>
+  <meta name="description" content="High-end consulting style conversion audit deck — Performance, UX/UI, Accessibility, Technical SEO." />
+  <style>
+    :root{
+      --bg0:#070A12;
+      --bg1:#0B1222;
+      --card:#0F1B33cc;
+      --stroke:#1E2E55;
+      --text:#EAF0FF;
+      --muted:#A8B3D6;
+      --accent:#6EE7FF;
+      --accent2:#A78BFA;
+      --danger:#FF5C7A;
+      --warn:#FFB020;
+      --good:#37D67A;
+      --shadow: 0 30px 80px rgba(0,0,0,.45);
+      --radius: 22px;
+      --maxw: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 900px at 20% 10%, rgba(110,231,255,.10), transparent 60%),
+        radial-gradient(900px 700px at 80% 30%, rgba(167,139,250,.12), transparent 60%),
+        radial-gradient(800px 700px at 30% 90%, rgba(55,214,122,.08), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow: hidden;
+    }
+
+    /* Scroll-snap deck */
+    .deck{
+      height:100vh;
+      overflow-y:auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior:smooth;
+    }
+
+    .slide{
+      scroll-snap-align: start;
+      min-height:100vh;
+      padding: 90px 24px 70px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+
+    .wrap{
+      width: min(var(--maxw), 100%);
+      margin: 0 auto;
+    }
+
+    .topbar{
+      position:fixed;
+      left:0; right:0; top:0;
+      height:68px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:50;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(7,10,18,.78), rgba(7,10,18,.38));
+      border-bottom: 1px solid rgba(30,46,85,.6);
+    }
+    .topbar .inner{
+      width:min(var(--maxw), calc(100% - 48px));
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      letter-spacing:.4px;
+      font-weight:650;
+      font-size:14px;
+      color:var(--text);
+      opacity:.95;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(110,231,255,.12);
+    }
+    .progress{
+      flex:1;
+      height:8px;
+      border-radius:999px;
+      background: rgba(30,46,85,.45);
+      overflow:hidden;
+      border: 1px solid rgba(30,46,85,.8);
+      max-width: 520px;
+    }
+    .progress > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius:999px;
+      transition: width .15s linear;
+    }
+    .navbtns{
+      display:flex; gap:10px;
+      align-items:center;
+    }
+    .btn{
+      border:1px solid rgba(30,46,85,.9);
+      background: rgba(15,27,51,.55);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:12px;
+      letter-spacing:.2px;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(15,27,51,.75); border-color: rgba(110,231,255,.35); }
+    .btn:active{ transform: translateY(0px) scale(.99); }
+
+    .kicker{
+      color: var(--muted);
+      font-weight:650;
+      letter-spacing:.18em;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    h1{
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 1.02;
+      margin: 0 0 18px;
+      letter-spacing: -0.03em;
+    }
+    h2{
+      font-size: clamp(28px, 3.3vw, 40px);
+      line-height: 1.08;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+    }
+    p{
+      margin: 0;
+      color: rgba(234,240,255,.88);
+      font-size: clamp(16px, 1.5vw, 18px);
+      line-height: 1.7;
+    }
+    .muted{ color: var(--muted); }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .panel{
+      background: radial-gradient(900px 500px at 20% 0%, rgba(110,231,255,.10), transparent 55%),
+                  radial-gradient(900px 500px at 100% 80%, rgba(167,139,250,.10), transparent 55%),
+                  rgba(15,27,51,.55);
+      border:1px solid rgba(30,46,85,.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .panel .pad{ padding: 22px; }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    @media (max-width: 980px){
+      .cards{ grid-template-columns: 1fr; }
+    }
+    .card{
+      padding: 18px 18px;
+      border-radius: 18px;
+      background: rgba(7,10,18,.35);
+      border:1px solid rgba(30,46,85,.75);
+    }
+    .card h3{
+      margin:0 0 6px;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .card p{ font-size: 14px; color: rgba(234,240,255,.78); }
+
+    .pillrow{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 14px; }
+    .pill{
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(30,46,85,.9);
+      background: rgba(15,27,51,.45);
+      color: rgba(234,240,255,.9);
+      font-size: 12px;
+      font-weight:650;
+      letter-spacing:.2px;
+    }
+    .pill strong{ color: var(--accent); }
+
+    /* Images */
+    .img{
+      width:100%;
+      display:block;
+      border-radius: 18px;
+      border:1px solid rgba(30,46,85,.8);
+      box-shadow: 0 18px 60px rgba(0,0,0,.45);
+      background: rgba(7,10,18,.25);
+    }
+    .imgcap{
+      margin-top: 10px;
+      font-size: 12px;
+      color: rgba(168,179,214,.85);
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    /* Animated charts */
+    .metrics{
+      margin-top: 14px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+    .mrow{
+      display:grid;
+      grid-template-columns: 150px 1fr 110px;
+      gap: 12px;
+      align-items:center;
+    }
+    @media (max-width: 640px){
+      .mrow{ grid-template-columns: 1fr; }
+    }
+    .mlabel{
+      color: rgba(234,240,255,.86);
+      font-weight:650;
+      font-size: 13px;
+      letter-spacing:.2px;
+    }
+    .mvalue{
+      text-align:right;
+      font-variant-numeric: tabular-nums;
+      font-weight:800;
+      font-size: 14px;
+    }
+    .mvalue .sub{ color: rgba(168,179,214,.9); font-weight:650; font-size:12px; display:block; margin-top:2px; }
+
+    .bar{
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(30,46,85,.45);
+      overflow:hidden;
+      border: 1px solid rgba(30,46,85,.85);
+      position:relative;
+    }
+    .bar > i{
+      display:block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--danger), var(--warn));
+      transition: width 1.6s cubic-bezier(.2,.8,.2,1);
+    }
+    .bar.good > i{ background: linear-gradient(90deg, var(--good), #16F2A8); }
+
+    .callout{
+      margin-top: 16px;
+      padding: 14px 14px;
+      border-radius: 18px;
+      background: rgba(7,10,18,.35);
+      border: 1px solid rgba(110,231,255,.22);
+      color: rgba(234,240,255,.88);
+    }
+    .callout strong{ color: var(--accent); }
+
+    /* KPI tiles */
+    .kpis{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    @media (max-width: 980px){ .kpis{ grid-template-columns: 1fr; } }
+    .kpi{
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(7,10,18,.35);
+      border:1px solid rgba(30,46,85,.75);
+    }
+    .kpi .num{
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .kpi .lbl{
+      color: rgba(168,179,214,.95);
+      font-weight: 650;
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .kpi .note{
+      margin-top: 10px;
+      font-size: 13px;
+      color: rgba(234,240,255,.78);
+      line-height: 1.6;
+    }
+
+    /* Footer hint */
+    .hint{
+      position:absolute;
+      bottom: 18px;
+      left: 0; right:0;
+      display:flex;
+      justify-content:center;
+      pointer-events:none;
+      opacity:.75;
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      color: rgba(168,179,214,.9);
+    }
+    .hint .chev{
+      margin-left: 10px;
+      display:inline-block;
+      transform: translateY(2px);
+      animation: bob 1.6s ease-in-out infinite;
+    }
+    @keyframes bob{
+      0%,100%{ transform: translateY(2px); opacity:.7; }
+      50%{ transform: translateY(6px); opacity:1; }
+    }
+
+    /* Slide index */
+    .idx{
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      z-index: 60;
+    }
+    @media (max-width: 980px){ .idx{ display:none; } }
+    .dotnav{
+      width: 10px; height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(168,179,214,.55);
+      background: rgba(15,27,51,.35);
+      cursor:pointer;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+    .dotnav:hover{ transform: scale(1.15); border-color: rgba(110,231,255,.55); }
+    .dotnav.active{
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-color: transparent;
+      box-shadow: 0 0 0 6px rgba(110,231,255,.10);
+    }
+
+    /* Small print */
+    .fine{
+      margin-top: 14px;
+      font-size: 12px;
+      color: rgba(168,179,214,.85);
+      line-height: 1.6;
+    }
+    .hr{
+      height:1px;
+      background: rgba(30,46,85,.85);
+      margin: 18px 0;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .deck{ scroll-behavior: auto; }
+      .bar > i{ transition:none; }
+      .progress > div{ transition:none; }
+      .hint .chev{ animation:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="inner">
+      <div class="brand"><span class="dot"></span> Beek Health • Conversion Audit</div>
+      <div class="progress" aria-label="Deck progress"><div id="prog"></div></div>
+      <div class="navbtns">
+        <button class="btn" id="prev" type="button" aria-label="Previous slide">← Prev</button>
+        <button class="btn" id="next" type="button" aria-label="Next slide">Next →</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="idx" aria-label="Slide navigation">
+    <button class="dotnav" data-go="0" aria-label="Go to slide 1"></button>
+    <button class="dotnav" data-go="1" aria-label="Go to slide 2"></button>
+    <button class="dotnav" data-go="2" aria-label="Go to slide 3"></button>
+    <button class="dotnav" data-go="3" aria-label="Go to slide 4"></button>
+    <button class="dotnav" data-go="4" aria-label="Go to slide 5"></button>
+    <button class="dotnav" data-go="5" aria-label="Go to slide 6"></button>
+  </nav>
+
+  <main class="deck" id="deck">
+
+    <!-- Slide 1: Cover -->
+    <section class="slide" data-title="Cover">
+      <div class="wrap">
+        <div class="kicker">High-end consulting deck</div>
+        <h1>Conversion & Performance Audit<br><span style="background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;">Beek Health</span></h1>
+        <p class="muted">A conversion-focused assessment across performance, UX/UI, accessibility, and technical SEO — aligned to a CPA target under $100.</p>
+
+        <div class="pillrow">
+          <div class="pill">Primary focus: <strong>Reduce bounce</strong></div>
+          <div class="pill">Goal: <strong>Enable conversions</strong></div>
+          <div class="pill">Constraint: <strong>No GA/GSC access</strong></div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>What we audited</h3>
+            <p>Homepage experience, technical performance, accessibility friction, and crawl/on-page SEO health.</p>
+          </div>
+          <div class="card">
+            <h3>How to read this</h3>
+            <p>We prioritize issues by conversion impact first, then effort — to protect CPA.</p>
+          </div>
+          <div class="card">
+            <h3>Key principle</h3>
+            <p><strong>Speed → Clarity → Trust → Action</strong> (conversion stack).</p>
+          </div>
+        </div>
+
+        <div class="hint">Scroll to advance <span class="chev">⌄</span></div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Executive Summary -->
+    <section class="slide" data-title="Executive Summary">
+      <div class="wrap">
+        <div class="grid">
+          <div class="panel">
+            <div class="pad">
+              <div class="kicker">Executive summary</div>
+              <h2>Three blockers likely preventing conversions</h2>
+              <p>
+                With high bounce and zero conversions, the most probable root cause is a failure in the
+                <strong>first 5–10 seconds</strong> of the session: load speed, readability, and action clarity.
+              </p>
+
+              <div class="hr"></div>
+
+              <div class="kpis">
+                <div class="kpi">
+                  <div class="lbl">Performance</div>
+                  <div class="num" data-count="32" data-suffix="/100">0</div>
+                  <div class="note">Mobile performance score indicates a high risk of early abandonment.</div>
+                </div>
+                <div class="kpi">
+                  <div class="lbl">LCP</div>
+                  <div class="num" data-count="20.8" data-suffix="s">0</div>
+                  <div class="note">Primary content can take ~20s to render on mobile throttling.</div>
+                </div>
+                <div class="kpi">
+                  <div class="lbl">Accessibility</div>
+                  <div class="num" data-count="5.2" data-suffix="/10">0</div>
+                  <div class="note">Readability issues (contrast) and structural gaps add friction.</div>
+                </div>
+              </div>
+
+              <div class="callout">
+                <strong>Primary recommendation:</strong> Stabilize performance first. Then optimize messaging, CTAs, and funnel paths.
+              </div>
+
+              <div class="fine">
+                Note: Numbers reflect Lighthouse/WAVE/Screaming Frog snapshots provided. Where analytics access is unavailable,
+                we prioritize high-certainty UX/performance issues that commonly explain “high bounce + no conversions.”
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="pad">
+              <div class="kicker">Outcome lens</div>
+              <h2>CPA under $100 needs fewer wasted clicks</h2>
+              <p class="muted">
+                If users bounce before the page becomes usable, you pay for clicks without giving them a chance to convert.
+                That increases CPA even if your ads are well-targeted.
+              </p>
+              <div class="hr"></div>
+              <div class="card">
+                <h3>Conversion stack (order matters)</h3>
+                <p>1) Page loads fast<br>2) Value is instantly clear<br>3) Trust feels earned<br>4) Next step is obvious</p>
+              </div>
+              <div class="card" style="margin-top:12px;">
+                <h3>What we do next</h3>
+                <p>Fix the blockers, establish tracking, then run structured CRO tests (hero, CTA, form friction).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint">Scroll to advance <span class="chev">⌄</span></div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Performance -->
+    <section class="slide" data-title="Performance">
+      <div class="wrap">
+        <div class="grid">
+          <div class="panel">
+            <div class="pad">
+              <div class="kicker">Mobile performance</div>
+              <h2>FCP & LCP vs industry benchmarks</h2>
+              <p class="muted">
+                These metrics directly influence bounce rate. If users don’t see content quickly, they leave—especially on mobile.
+              </p>
+
+              <div class="metrics">
+                <div class="mrow">
+                  <div class="mlabel">FCP</div>
+                  <div class="bar" aria-label="FCP bar"><i data-fill="62"></i></div>
+                  <div class="mvalue">
+                    <span data-count="4.3" data-suffix="s">0</span>
+                    <span class="sub">Target: &lt; 1.8s</span>
+                  </div>
+                </div>
+
+                <div class="mrow">
+                  <div class="mlabel">LCP</div>
+                  <div class="bar" aria-label="LCP bar"><i data-fill="90"></i></div>
+                  <div class="mvalue">
+                    <span data-count="20.8" data-suffix="s">0</span>
+                    <span class="sub">Target: &lt; 2.5s</span>
+                  </div>
+                </div>
+
+                <div class="mrow">
+                  <div class="mlabel">Benchmark</div>
+                  <div class="bar good" aria-label="Benchmark bar"><i data-fill="20"></i></div>
+                  <div class="mvalue">
+                    <span data-count="2.5" data-suffix="s">0</span>
+                    <span class="sub">Reference (LCP)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="callout">
+                <strong>Interpretation:</strong> With ~20s LCP, many users never reach a “decision-ready” state. This alone can explain high bounce and no conversions.
+              </div>
+
+              <div class="fine">
+                Practical next steps (engineering): compress/replace heavy hero media, defer non-critical scripts, reduce third-party tags, optimize fonts/images, implement caching/CDN.
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="pad">
+              <div class="kicker">Evidence</div>
+              <h2>Performance snapshot</h2>
+              <img class="img" src="https://cdn.prod.website-files.com/6874c7e8cc1e84754d869983/698de2ecab2b84b3fd60b81b_page%20speed.png" alt="Lighthouse performance screenshot (mobile)" />
+              <div class="imgcap">
+                <span>Source: Lighthouse screenshot provided</span>
+                <span class="muted">Focus: FCP / LCP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint">Scroll to advance <span class="chev">⌄</span></div>
+      </div>
+    </section>
+
+    <!-- Slide 4: UX/UI -->
+    <section class="slide" data-title="UX/UI">
+      <div class="wrap">
+        <div class="grid">
+          <div class="panel">
+            <div class="pad">
+              <div class="kicker">UX & UI</div>
+              <h2>Clarity, hierarchy, and trust (conversion drivers)</h2>
+              <p class="muted">
+                After performance, the next conversion gains come from removing cognitive and decision friction: make the value obvious and the next step singular.
+              </p>
+
+              <div class="cards">
+                <div class="card">
+                  <h3>Above-the-fold clarity</h3>
+                  <p>Make the outcome explicit in 1–2 lines. Avoid vague language and lead with the user problem solved.</p>
+                </div>
+                <div class="card">
+                  <h3>CTA hierarchy</h3>
+                  <p>One primary action. Secondary actions should support—not compete. Reduce choice overload on mobile.</p>
+                </div>
+                <div class="card">
+                  <h3>Trust signals</h3>
+                  <p>Surface privacy/security assurances and proof (logos, testimonials, numbers) above the fold.</p>
+                </div>
+              </div>
+
+              <div class="callout">
+                <strong>Conversion principle:</strong> If users can’t quickly answer “What is this?” “Is it for me?” and “What do I do next?” they bounce—even if the offer is strong.
+              </div>
+
+              <div class="fine">
+                Suggested quick wins: tighter headline + subhead, simplify CTAs, add “why trust us” module near top, show product UI early (screenshot) and reduce scroll fatigue with clearer sectioning.
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="pad">
+              <div class="kicker">Evidence</div>
+              <h2>UX/UI notes snapshot</h2>
+              <img class="img" src="https://cdn.prod.website-files.com/6874c7e8cc1e84754d869983/698de2edd5efda0bfa733f47_ui-ux.png" alt="UX/UI screenshot provided" />
+              <div class="imgcap">
+                <span>Source: UX/UI screenshot provided</span>
+                <span class="muted">Focus: clarity + hierarchy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint">Scroll to advance <span class="chev">⌄</span></div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Accessibility -->
+    <section class="slide" data-title="Accessibility">
+      <div class="wrap">
+        <div class="grid">
+          <div class="panel">
+            <div class="pad">
+              <div class="kicker">Accessibility & readability</div>
+              <h2>Usability friction that impacts conversion</h2>
+              <p class="muted">
+                Accessibility improvements also improve mobile readability, reduce confusion, and increase form completion—especially important in healthcare contexts.
+              </p>
+
+              <div class="kpis">
+                <div class="kpi">
+                  <div class="lbl">AIM Score</div>
+                  <div class="num" data-count="5.2" data-suffix="/10">0</div>
+                  <div class="note">Moderate risk; primary friction comes from contrast and structure.</div>
+                </div>
+                <div class="kpi">
+                  <div class="lbl">Contrast issues</div>
+                  <div class="num" data-count="27" data-suffix="">0</div>
+                  <div class="note">Low contrast reduces comprehension and increases bounce on mobile.</div>
+                </div>
+                <div class="kpi">
+                  <div class="lbl">Form gaps</div>
+                  <div class="num" data-count="1" data-suffix="">0</div>
+                  <div class="note">Missing label increases form abandonment and harms accessibility.</div>
+                </div>
+              </div>
+
+              <div class="callout">
+                <strong>Priority fixes:</strong> raise text contrast on key UI elements, ensure form labels, correct heading hierarchy (H1/H2), add alt text where meaningful.
+              </div>
+
+              <div class="fine">
+                These are typically low-effort, high-impact changes that improve user confidence and reduce friction—especially when paired with performance improvements.
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="pad">
+              <div class="kicker">Evidence</div>
+              <h2>WAVE report snapshot</h2>
+              <img class="img" src="https://cdn.prod.website-files.com/6874c7e8cc1e84754d869983/698de2ec5f1633edd010a3a6_accessibility.png" alt="WAVE accessibility screenshot" />
+              <div class="imgcap">
+                <span>Source: WAVE plugin screenshot provided</span>
+                <span class="muted">Focus: contrast + labels</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint">Scroll to advance <span class="chev">⌄</span></div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Technical SEO + Roadmap -->
+    <section class="slide" data-title="Technical SEO & Roadmap">
+      <div class="wrap">
+        <div class="grid">
+          <div class="panel">
+            <div class="pad">
+              <div class="kicker">Technical SEO</div>
+              <h2>Crawl & on-page issues that can suppress qualified traffic</h2>
+              <p class="muted">
+                While performance is the primary conversion blocker, technical SEO hygiene supports sustainable growth and improves the quality of inbound traffic over time.
+              </p>
+
+              <div class="cards">
+                <div class="card">
+                  <h3>Indexing risk</h3>
+                  <p>Noindex directives present → pages may not appear in search results as intended.</p>
+                </div>
+                <div class="card">
+                  <h3>Metadata inconsistencies</h3>
+                  <p>Multiple meta descriptions & title issues can reduce CTR and confuse crawlers.</p>
+                </div>
+                <div class="card">
+                  <h3>Performance overlap</h3>
+                  <p>Large images and heavy pages contribute to slow LCP—hurting both SEO and conversions.</p>
+                </div>
+              </div>
+
+              <div class="hr"></div>
+
+              <h2 style="margin-top:6px;">30 / 60 / 90-day plan</h2>
+              <div class="cards">
+                <div class="card">
+                  <h3>0–30 days: Stabilize</h3>
+                  <p>Fix LCP/FCP drivers, reduce scripts, compress hero media, establish tracking baseline.</p>
+                </div>
+                <div class="card">
+                  <h3>31–60 days: Optimize</h3>
+                  <p>Hero + CTA tests, form friction reduction, add trust modules, improve readability.</p>
+                </div>
+                <div class="card">
+                  <h3>61–90 days: Scale</h3>
+                  <p>Technical SEO cleanup, intent landing pages, scale acquisition once CVR stabilizes.</p>
+                </div>
+              </div>
+
+              <div class="callout">
+                <strong>Final recommendation:</strong> Fix performance first to stop wasting clicks. Then run CRO experiments to increase conversion and bring CPA down.
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="pad">
+              <div class="kicker">Evidence</div>
+              <h2>Screaming Frog snapshot</h2>
+              <img class="img" src="https://cdn.prod.website-files.com/6874c7e8cc1e84754d869983/698de167d5b9656edddab02d_tech-seo.png" alt="Technical SEO (Screaming Frog) screenshot" />
+              <div class="imgcap">
+                <span>Source: Screaming Frog screenshot provided</span>
+                <span class="muted">Focus: indexing + metadata</span>
+              </div>
+
+              <div class="fine">
+                Suggested measurement setup (next step): GA4 + GTM + conversion events + heatmaps/session recordings (e.g., Clarity/Hotjar) for a reliable test loop.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function(){
+      const deck = document.getElementById('deck');
+      const slides = Array.from(deck.querySelectorAll('.slide'));
+      const prog = document.getElementById('prog');
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      const dots = Array.from(document.querySelectorAll('.dotnav'));
+
+      // Helpers
+      const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+
+      function getActiveIndex(){
+        const top = deck.scrollTop;
+        let best = 0, bestDist = Infinity;
+        slides.forEach((s, i) => {
+          const dist = Math.abs(s.offsetTop - top);
+          if(dist < bestDist){ bestDist = dist; best = i; }
+        });
+        return best;
+      }
+
+      function scrollToIndex(i){
+        i = clamp(i, 0, slides.length - 1);
+        slides[i].scrollIntoView({behavior:'smooth', block:'start'});
+      }
+
+      function updateProgress(){
+        const maxScroll = deck.scrollHeight - deck.clientHeight;
+        const pct = maxScroll <= 0 ? 0 : (deck.scrollTop / maxScroll) * 100;
+        prog.style.width = `${pct}%`;
+
+        const idx = getActiveIndex();
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+
+      // Animated counters + bars when slide becomes visible
+      function animateCounters(container){
+        const els = container.querySelectorAll('[data-count]');
+        els.forEach(el => {
+          if(el.__done) return;
+          el.__done = true;
+
+          const targetRaw = el.getAttribute('data-count');
+          const target = parseFloat(targetRaw);
+          const suffix = el.getAttribute('data-suffix') || '';
+          const decimals = (targetRaw.includes('.') ? (targetRaw.split('.')[1].length) : 0);
+
+          const duration = 900;
+          const start = performance.now();
+
+          function tick(now){
+            const t = clamp((now - start) / duration, 0, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const val = (target * eased);
+            el.textContent = val.toFixed(decimals) + suffix;
+            if(t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      function animateBars(container){
+        const bars = container.querySelectorAll('.bar > i[data-fill]');
+        bars.forEach(b => {
+          if(b.__done) return;
+          b.__done = true;
+          const w = clamp(parseFloat(b.getAttribute('data-fill') || '0'), 0, 100);
+          // small delay for polish
+          setTimeout(() => { b.style.width = w + '%'; }, 120);
+        });
+      }
+
+      // Observer to trigger animations per slide
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if(e.isIntersecting){
+            animateCounters(e.target);
+            animateBars(e.target);
+          }
+        });
+      }, { root: deck, threshold: 0.35 });
+
+      slides.forEach(s => obs.observe(s));
+
+      // Nav buttons
+      prev.addEventListener('click', () => scrollToIndex(getActiveIndex() - 1));
+      next.addEventListener('click', () => scrollToIndex(getActiveIndex() + 1));
+
+      // Dot nav
+      dots.forEach(d => d.addEventListener('click', () => scrollToIndex(parseInt(d.dataset.go, 10))));
+
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        const key = e.key;
+        if(key === 'ArrowDown' || key === 'PageDown' || key === ' '){
+          e.preventDefault();
+          scrollToIndex(getActiveIndex() + 1);
+        }
+        if(key === 'ArrowUp' || key === 'PageUp'){
+          e.preventDefault();
+          scrollToIndex(getActiveIndex() - 1);
+        }
+        if(key === 'Home'){ e.preventDefault(); scrollToIndex(0); }
+        if(key === 'End'){ e.preventDefault(); scrollToIndex(slides.length - 1); }
+      }, {passive:false});
+
+      // Progress updates
+      deck.addEventListener('scroll', updateProgress, {passive:true});
+      window.addEventListener('resize', updateProgress);
+
+      // Init
+      updateProgress();
+      // kick off first slide animations
+      animateCounters(slides[0]);
+      animateBars(slides[0]);
+    })();
+  </script>
+</body>
+</html>
